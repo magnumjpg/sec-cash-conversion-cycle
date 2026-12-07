@@ -2,7 +2,7 @@
 
 *A reproducible XBRL panel of US listed firms, 2010-2024.*
 
-[![CI](https://github.com/magnumjpg/sec-cash-conversion-cycle/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/sec-cash-conversion-cycle/actions/workflows/ci.yml) [![tests](https://img.shields.io/badge/tests-35%20passed%2C%203%20skipped-yellowgreen)](https://github.com/magnumjpg/sec-cash-conversion-cycle/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-SEC%20XBRL%20filings-informational)](DATA.md)
+[![CI](https://github.com/magnumjpg/sec-cash-conversion-cycle/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/sec-cash-conversion-cycle/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11+-1E3A5F?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE) [![Data](https://img.shields.io/badge/data-SEC%20XBRL%20filings-4A5568?style=flat-square)](DATA.md)
 
 **English** · [Español](#resumen-en-español) · [Data](DATA.md) · [Method](METHOD.md) · [Limitations](LIMITATIONS.md) · [Decisions](DECISIONS.md)
 
@@ -45,7 +45,6 @@ balance sheet.
 - [7. Literature and positioning](#7-literature-and-positioning)
 - [8. Reproduce](#8-reproduce)
 - [9. Files](#9-files)
-- [Appendix: headline numbers](#appendix-headline-numbers-all-from-outputsresultsjson)
 - [License](#license)
 - [Author](#author)
 - [Resumen en español](#resumen-en-español)
@@ -490,8 +489,8 @@ volumes, cache layout and the full attrition funnel are in `DATA.md`.
 
 ## 9. Files
 
-```
-02_working_capital_sec/
+```text
+sec-cash-conversion-cycle/
   README.md  DATA.md  METHOD.md  LIMITATIONS.md  DECISIONS.md
   RED_TEAM.md  ANALYSIS_LOG.md  .gitignore
   src/
@@ -532,42 +531,7 @@ Figures: [CCC by industry](outputs/figures/fig1_ccc_by_industry.png) (fig1),
 [2022 margin change by pre-shock CCC quintile](outputs/figures/fig6_shock_2022.png) (fig6)
 and [quarterly shock coefficients](outputs/figures/fig7_quarterly_shock.png) (fig7).
 
-## Appendix: headline numbers, all from `outputs/results.json`
-
-| Key | Value |
-|---|---:|
-| `panel.rows` / `panel.firms` | 26,974 / 3,320 |
-| `panel.rows_clean_ap` / `panel.firms_clean_ap` | 24,272 / 3,010 |
-| `panel.median_ccc` | 80.382955 |
-| `panel.median_ccc_all_rows` | 75.424063 |
-| `tag_sensitivity.median_of_firm_median_ccc` | 74.188054 |
-| `panel.share_negative_ccc` / `.share_negative_ccc_all_rows` | 0.116389 / 0.153296 |
-| `ap_quality.counts.direct` / `.reconstructed` / `.fallback_contaminated` | 24,201 / 71 / 2,702 |
-| `tag_sensitivity.reconstructed_share_of_fallback` | 0.025604 |
-| `tag_sensitivity.contaminated_ap.ccc_median` / `.dpo_median` | 3.687616 / 112.386667 |
-| `tag_sensitivity.clean_ap.ccc_median` / `.dpo_median` | 80.382955 / 47.914705 |
-| `tag_sensitivity.preferred_only_ccc_roa.beta` / `.p` | 0.000122 / 0.085632 |
-| `descriptives.variance_decomposition.share_between_industries_sic2` | 0.062432 |
-| `descriptives.variance_decomposition.share_between_firms` | 0.645399 |
-| `persistence.beta` / `persistence.half_life_years` | 0.688343 / 1.855973 |
-| `persistence.with_firm_fe.rho` / `.half_life_years` | 0.243035 / 0.490012 |
-| `persistence.anderson_hsiao.rho` / `.se` | 0.413266 / 0.144740 |
-| `robustness_summary.n_significant_p05` / `.n_specs_main_sample` | 9 / 13 |
-| `ccc_roa.beta` / `ccc_roa.t` | 0.000130 / 3.232304 |
-| `ccc_roa.beta_standardized` | 0.055291 |
-| `ccc_roa_between.beta` / `.t` | 0.000525 / 4.802147 |
-| `ccc_roa_components.dso.beta` / `.t` | 0.000473 / 3.177519 |
-| `ccc_roa_components.dpo.beta` / `.t` | −0.000108 / −3.354662 |
-| `shock_2020.revenue_growth.t` | 0.651151 |
-| `shock_2020.write_down.t` | 0.088225 |
-| `shock_2022.margin_change.beta` / `.t` | −0.000060 / −2.060164 |
-| `shock_window.shock_2022_december.margin_change.t` | −1.498543 |
-| `rank_check.median_spearman` / `.share_positive` | −0.014286 / 0.471836 |
-| `validation.n_match` / `validation.n_comparisons` | 63 / 63 |
-| `shock_quarterly.n_firm_quarters` / `.n_firms` | 8,588 / 1,852 |
-
-Note: the quarterly appendix numbers are from `outputs/quarterly_results.json`,
-which is embedded in `results.json → shock_quarterly`.
+Every headline figure and regression output reported above is exported programmatically to [`outputs/results.json`](outputs/results.json) (annual panel) and [`outputs/quarterly_results.json`](outputs/quarterly_results.json) (10-Q shock panel).
 
 ## License
 
@@ -575,7 +539,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Jaime Pérez. [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)
+Jaime Pérez · [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)
 
 ---
 
