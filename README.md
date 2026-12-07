@@ -492,7 +492,7 @@ volumes, cache layout and the full attrition funnel are in `DATA.md`.
 ```text
 sec-cash-conversion-cycle/
   README.md  DATA.md  METHOD.md  LIMITATIONS.md  DECISIONS.md
-  RED_TEAM.md  ANALYSIS_LOG.md  .gitignore
+  ROBUSTNESS.md  ANALYSIS_LOG.md  .gitignore
   src/
     tags.py              tag mapping 2.0.0; trade-AP reconstruction rule
     json_utils.py        strict JSON writers (NaN/Infinity -> null)
